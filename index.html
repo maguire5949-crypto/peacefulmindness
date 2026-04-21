@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心靈花園 · 每日正向引導</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9e7e;
+    --sage-light: #c8deca;
+    --sage-dark: #4a6e4e;
+    --cream: #faf6f0;
+    --warm: #f5ede0;
+    --gold: #c8a96e;
+    --gold-light: #eddfc0;
+    --terracotta: #c47a5a;
+    --sky: #88b4c8;
+    --sky-light: #d0e6f0;
+    --text: #2d2d2d;
+    --text-muted: #7a7060;
+    --border: rgba(120,100,70,0.15);
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(122,158,126,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(200,169,110,0.08) 0%, transparent 50%);
+  }
+
+  .header {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    position: relative;
+  }
+  .header-leaf {
+    display: inline-block;
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    animation: sway 4s ease-in-out infinite;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  .header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+  .header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .date-chip {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.35rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.5rem 2rem;
+  }
+  .tab-btn {
+    padding: 0.6rem 1.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .tab-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+    box-shadow: 0 4px 15px rgba(122,158,126,0.3);
+  }
+  .tab-btn:hover:not(.active) {
+    border-color: var(--sage);
+    color: var(--sage-dark);
+    background: var(--sage-light);
+  }
+
+  .main { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  .section { display: none; animation: fadeSlide 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── 呼吸練習 ── */
+  .breath-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+    gap: 2rem;
+  }
+  .breath-phase {
+    font-size: 1.1rem;
+    color: var(--sage-dark);
+    font-family: 'Noto Serif TC', serif;
+    min-height: 2rem;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .breath-ring {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+  .breath-circle {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, var(--sage-light) 0%, rgba(200,222,202,0.3) 100%);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.1s linear;
+    border: 2px solid var(--sage);
+  }
+  .breath-ring svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200px; height: 200px;
+    transform: rotate(-90deg);
+  }
+  .breath-ring circle.track {
+    fill: none;
+    stroke: var(--sage-light);
+    stroke-width: 4;
+  }
+  .breath-ring circle.progress {
+    fill: none;
+    stroke: var(--sage);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 565;
+    stroke-dashoffset: 565;
+    transition: stroke-dashoffset 0.1s linear;
+  }
+  .breath-count {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--sage-dark);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-variant-numeric: tabular-nums;
+  }
+  .breath-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-primary {
+    padding: 0.7rem 2rem;
+    border-radius: 30px;
+    border: none;
+    background: var(--sage);
+    color: white;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.25s;
+    box-shadow: 0 4px 15px rgba(122,158,126,0.3);
+  }
+  .btn-primary:hover { background: var(--sage-dark); box-shadow: 0 6px 20px rgba(74,110,78,0.35); }
+  .btn-secondary {
+    padding: 0.7rem 2rem;
+    border-radius: 30px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--sage); color: var(--sage-dark); background: var(--sage-light); }
+
+  .pattern-selector { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
+  .pattern-pill {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    transition: all 0.25s;
+  }
+  .pattern-pill.selected { background: var(--gold-light); border-color: var(--gold); color: #7a5e2a; }
+
+  .sessions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--warm);
+    border-radius: 12px;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .sessions-row strong { color: var(--sage-dark); font-size: 1.1rem; }
+
+  /* ── 感恩日記 ── */
+  .gratitude-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .gratitude-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--warm);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .gratitude-item:focus-within { border-color: var(--sage); }
+  .gratitude-num {
+    width: 28px;
+    height: 28px;
+    background: var(--sage-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--sage-dark);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .gratitude-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    resize: none;
+    min-height: 28px;
+    line-height: 1.6;
+  }
+  .gratitude-input::placeholder { color: rgba(120,100,70,0.4); }
+
+  .reflection-textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--warm);
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.7;
+  }
+  .reflection-textarea:focus { border-color: var(--sage); }
+  .reflection-textarea::placeholder { color: rgba(120,100,70,0.4); }
+
+  .journal-entries { margin-top: 1.5rem; }
+  .entry-item {
+    border-left: 3px solid var(--sage-light);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--cream);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .entry-date { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .entry-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .tag {
+    font-size: 0.75rem;
+    background: var(--sage-light);
+    color: var(--sage-dark);
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .empty-state span { display: block; font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.5; }
+
+  /* ── 心情追蹤 ── */
+  .mood-picker {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .mood-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.25s;
+    min-width: 72px;
+  }
+  .mood-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .mood-btn.selected { border-width: 2px; transform: translateY(-3px); }
+  .mood-btn.m1.selected { border-color: #e24b4a; background: #fcebeb; }
+  .mood-btn.m2.selected { border-color: #ef9f27; background: #faeeda; }
+  .mood-btn.m3.selected { border-color: #88b4c8; background: #d0e6f0; }
+  .mood-btn.m4.selected { border-color: #7a9e7e; background: #c8deca; }
+  .mood-btn.m5.selected { border-color: var(--gold); background: var(--gold-light); }
+  .mood-emoji { font-size: 1.8rem; }
+  .mood-label { font-size: 0.75rem; color: var(--text-muted); }
+
+  .mood-note {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--warm);
+    resize: none;
+    outline: none;
+    min-height: 70px;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .mood-note:focus { border-color: var(--sage); }
+  .mood-note::placeholder { color: rgba(120,100,70,0.4); }
+
+  .chart-wrap {
+    padding: 1rem 0 0.5rem;
+  }
+  .chart-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 120px;
+    padding: 0 0.5rem;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.5s ease;
+    min-height: 4px;
+  }
+  .bar-day { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+  .bar-score { font-size: 0.7rem; color: var(--sage-dark); font-weight: 500; }
+
+  .streak-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .stat-box {
+    flex: 1;
+    background: var(--warm);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--sage-dark);
+    display: block;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--sage-dark);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+    white-space: nowrap;
+    box-shadow: 0 8px 30px rgba(74,110,78,0.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+
+  @media (max-width: 480px) {
+    .header h1 { font-size: 1.7rem; }
+    .breath-ring { width: 170px; height: 170px; }
+    .breath-circle { width: 120px; height: 120px; }
+    .nav-tabs { gap: 0.35rem; }
+    .tab-btn { padding: 0.5rem 1rem; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-leaf">🌿</div>
+  <h1>心靈花園</h1>
+  <p>每日正向引導 · 與自己溫柔相處</p>
+  <div class="date-chip" id="todayDate"></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('breath')" id="tab-breath">
+    <span>🌬</span> 正念呼吸
+  </button>
+  <button class="tab-btn" onclick="switchTab('journal')" id="tab-journal">
+    <span>📖</span> 感恩日記
+  </button>
+  <button class="tab-btn" onclick="switchTab('mood')" id="tab-mood">
+    <span>🌈</span> 心情追蹤
+  </button>
+</div>
+
+<main class="main">
+
+  <!-- 正念呼吸 -->
+  <div class="section active" id="sec-breath">
+    <div class="card">
+      <div class="card-title">🍃 選擇呼吸模式</div>
+      <div class="pattern-selector">
+        <button class="pattern-pill selected" onclick="setPattern(this,'4-4-4-4')" data-name="方形呼吸">方形呼吸 4-4-4-4</button>
+        <button class="pattern-pill" onclick="setPattern(this,'4-7-8')" data-name="放鬆呼吸">放鬆呼吸 4-7-8</button>
+        <button class="pattern-pill" onclick="setPattern(this,'5-5')" data-name="均衡呼吸">均衡呼吸 5-5</button>
+      </div>
+
+      <div class="breath-container">
+        <div class="breath-phase" id="breathPhase">按下開始，放鬆身心</div>
+        <div class="breath-ring">
+          <svg viewBox="0 0 200 200">
+            <circle class="track" cx="100" cy="100" r="90"/>
+            <circle class="progress" cx="100" cy="100" r="90" id="progressCircle"/>
+          </svg>
+          <div class="breath-circle" id="breathCircle"></div>
+          <div class="breath-count" id="breathCount">—</div>
+        </div>
+        <div class="breath-controls">
+          <button class="btn-primary" id="breathBtn" onclick="toggleBreath()">開始練習</button>
+          <button class="btn-secondary" onclick="resetBreath()">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ 今日練習紀錄</div>
+      <div class="sessions-row">
+        <span>完成回合數</span>
+        <strong id="sessionCount">0</strong>
+      </div>
+      <div style="margin-top:1rem; font-size:0.88rem; color:var(--text-muted); line-height:1.8;">
+        💡 <strong>方形呼吸</strong>：吸氣4秒→屏氣4秒→呼氣4秒→屏氣4秒，有助於穩定情緒與集中注意力。<br>
+        💡 <strong>放鬆呼吸</strong>：吸氣4秒→屏氣7秒→呼氣8秒，適合睡前放鬆使用。
+      </div>
+    </div>
+  </div>
+
+  <!-- 感恩日記 -->
+  <div class="section" id="sec-journal">
+    <div class="card">
+      <div class="card-title">🌻 今天我感謝……</div>
+      <div class="gratitude-list">
+        <div class="gratitude-item">
+          <div class="gratitude-num">1</div>
+          <textarea class="gratitude-input" id="g1" rows="1" placeholder="今天讓你感到感謝的一件事" oninput="autoResize(this)"></textarea>
+        </div>
+        <div class="gratitude-item">
+          <div class="gratitude-num">2</div>
+          <textarea class="gratitude-input" id="g2" rows="1" placeholder="一個讓你微笑的人或時刻" oninput="autoResize(this)"></textarea>
+        </div>
+        <div class="gratitude-item">
+          <div class="gratitude-num">3</div>
+          <textarea class="gratitude-input" id="g3" rows="1" placeholder="一件關於自己值得肯定的事" oninput="autoResize(this)"></textarea>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="card-title">💭 今日省思</div>
+      <textarea class="reflection-textarea" id="reflection" placeholder="今天有什麼特別的體驗、想法或感受想記錄下來？"></textarea>
+      <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+        <button class="btn-primary" onclick="saveJournal()">儲存今日日記</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📚 歷史紀錄</div>
+      <div class="journal-entries" id="journalEntries">
+        <div class="empty-state"><span>🌱</span>尚未有日記紀錄<br>開始寫下你的第一篇感恩日記吧</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 心情追蹤 -->
+  <div class="section" id="sec-mood">
+    <div class="card">
+      <div class="card-title">🎨 今天的心情是？</div>
+      <div class="mood-picker">
+        <button class="mood-btn m1" onclick="selectMood(this, 1)">
+          <span class="mood-emoji">😔</span>
+          <span class="mood-label">很差</span>
+        </button>
+        <button class="mood-btn m2" onclick="selectMood(this, 2)">
+          <span class="mood-emoji">😕</span>
+          <span class="mood-label">不太好</span>
+        </button>
+        <button class="mood-btn m3" onclick="selectMood(this, 3)">
+          <span class="mood-emoji">😐</span>
+          <span class="mood-label">普通</span>
+        </button>
+        <button class="mood-btn m4" onclick="selectMood(this, 4)">
+          <span class="mood-emoji">😊</span>
+          <span class="mood-label">不錯</span>
+        </button>
+        <button class="mood-btn m5" onclick="selectMood(this, 5)">
+          <span class="mood-emoji">😄</span>
+          <span class="mood-label">很棒</span>
+        </button>
+      </div>
+      <textarea class="mood-note" id="moodNote" placeholder="簡單記錄一下今天心情的原因……"></textarea>
+      <button class="btn-primary" style="width:100%" onclick="saveMood()">記錄今日心情</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 近7天心情趨勢</div>
+      <div class="chart-wrap">
+        <div class="chart-title-row">
+          <span>心情分數 1–5</span>
+          <span id="avgLabel">— 尚無資料</span>
+        </div>
+        <div class="chart-bars" id="moodChart"></div>
+      </div>
+      <hr class="divider">
+      <div class="streak-row">
+        <div class="stat-box">
+          <span class="stat-num" id="streakNum">0</span>
+          <span class="stat-label">連續紀錄天數</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="totalNum">0</span>
+          <span class="stat-label">累積記錄次數</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="avgNum">—</span>
+          <span class="stat-label">平均心情分數</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── 工具 ──
+const $ = id => document.getElementById(id);
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+
+function showToast(msg) {
+  const t = $('toast'); t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+
+// ── 日期 ──
+const dateStr = () => new Date().toLocaleDateString('zh-TW', { year:'numeric', month:'long', day:'numeric', weekday:'long' });
+const dateKey = () => new Date().toISOString().slice(0,10);
+$('todayDate').textContent = dateStr();
+
+// ── 頁籤切換 ──
+function switchTab(name) {
+  ['breath','journal','mood'].forEach(n => {
+    $('sec-'+n).classList.toggle('active', n === name);
+    $('tab-'+n).classList.toggle('active', n === name);
+  });
+  if (name === 'mood') renderMoodChart();
+}
+
+// ══════════════════════════════════
+//  正念呼吸
+// ══════════════════════════════════
+const patterns = {
+  '4-4-4-4': { phases: [['吸氣',4],['屏氣',4],['呼氣',4],['屏氣',4]], name:'方形呼吸' },
+  '4-7-8':   { phases: [['吸氣',4],['屏氣',7],['呼氣',8]], name:'放鬆呼吸' },
+  '5-5':     { phases: [['吸氣',5],['呼氣',5]], name:'均衡呼吸' }
+};
+let currentPattern = patterns['4-4-4-4'];
+let breathRunning = false, breathTimer = null;
+let phaseIdx = 0, remaining = 0, sessions = load('breathSessions') || 0;
+let totalPhaseTicks = 0, phaseTick = 0;
+
+$('sessionCount').textContent = sessions;
+const circum = 2 * Math.PI * 90; // ~565
+
+function setPattern(el, key) {
+  document.querySelectorAll('.pattern-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  currentPattern = patterns[key];
+  if (breathRunning) resetBreath();
+}
+
+function updateProgressRing(fraction) {
+  $('progressCircle').style.strokeDashoffset = circum * (1 - fraction);
+}
+
+function toggleBreath() {
+  if (breathRunning) { pauseBreath(); return; }
+  breathRunning = true;
+  $('breathBtn').textContent = '暫停';
+  if (remaining === 0) startPhase(0);
+  else runTick();
+}
+
+function pauseBreath() {
+  breathRunning = false;
+  clearTimeout(breathTimer);
+  $('breathBtn').textContent = '繼續';
+}
+
+function resetBreath() {
+  breathRunning = false;
+  clearTimeout(breathTimer);
+  phaseIdx = 0; remaining = 0;
+  $('breathPhase').textContent = '按下開始，放鬆身心';
+  $('breathCount').textContent = '—';
+  $('breathBtn').textContent = '開始練習';
+  $('breathCircle').style.transform = 'translate(-50%, -50%) scale(1)';
+  updateProgressRing(0);
+}
+
+function startPhase(idx) {
+  phaseIdx = idx % currentPattern.phases.length;
+  const [label, secs] = currentPattern.phases[phaseIdx];
+  remaining = secs;
+  totalPhaseTicks = secs * 10;
+  phaseTick = 0;
+  $('breathPhase').textContent = label;
+  runTick();
+}
+
+function runTick() {
+  if (!breathRunning) return;
+  const [label, secs] = currentPattern.phases[phaseIdx];
+  const progress = phaseTick / totalPhaseTicks;
+
+  $('breathCount').textContent = Math.ceil(remaining);
+  updateProgressRing(progress);
+
+  // 呼吸圈大小動畫
+  let scale = 1;
+  if (label === '吸氣') scale = 0.85 + 0.3 * progress;
+  else if (label === '呼氣') scale = 1.15 - 0.3 * progress;
+  else scale = label === '屏氣' && phaseIdx === 1 ? 1.15 : 0.85;
+  $('breathCircle').style.transform = `translate(-50%, -50%) scale(${scale})`;
+
+  phaseTick++;
+  remaining -= 0.1;
+
+  if (remaining <= 0.05) {
+    // 完成一個階段
+    if (phaseIdx === currentPattern.phases.length - 1) {
+      sessions++;
+      save('breathSessions', sessions);
+      $('sessionCount').textContent = sessions;
+    }
+    breathTimer = setTimeout(() => startPhase(phaseIdx + 1), 150);
+  } else {
+    breathTimer = setTimeout(runTick, 100);
+  }
+}
+
+// ══════════════════════════════════
+//  感恩日記
+// ══════════════════════════════════
+function saveJournal() {
+  const g1 = $('g1').value.trim();
+  const g2 = $('g2').value.trim();
+  const g3 = $('g3').value.trim();
+  const ref = $('reflection').value.trim();
+  if (!g1 && !g2 && !g3) { showToast('請至少填寫一項感謝事項 🌻'); return; }
+
+  const entries = load('journals') || [];
+  entries.unshift({ date: dateKey(), dateLabel: dateStr(), g1, g2, g3, reflection: ref });
+  save('journals', entries.slice(0, 30));
+
+  $('g1').value = ''; $('g2').value = ''; $('g3').value = ''; $('reflection').value = '';
+  [$('g1'),$('g2'),$('g3')].forEach(el => el.style.height = 'auto');
+  renderJournals();
+  showToast('日記已儲存 ✨');
+}
+
+function renderJournals() {
+  const entries = load('journals') || [];
+  const container = $('journalEntries');
+  if (!entries.length) {
+    container.innerHTML = '<div class="empty-state"><span>🌱</span>尚未有日記紀錄<br>開始寫下你的第一篇感恩日記吧</div>';
+    return;
+  }
+  container.innerHTML = entries.map(e => {
+    const tags = [e.g1, e.g2, e.g3].filter(Boolean);
+    return `<div class="entry-item">
+      <div class="entry-date">📅 ${e.dateLabel}</div>
+      <div class="entry-tags">${tags.map(t => `<span class="tag">${t.length > 20 ? t.slice(0,20)+'…' : t}</span>`).join('')}</div>
+      ${e.reflection ? `<div style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-muted);">${e.reflection}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+renderJournals();
+
+// ══════════════════════════════════
+//  心情追蹤
+// ══════════════════════════════════
+let selectedMood = null;
+
+function selectMood(el, score) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedMood = score;
+}
+
+function saveMood() {
+  if (!selectedMood) { showToast('請先選擇今天的心情 🎨'); return; }
+  const moods = load('moods') || {};
+  const today = dateKey();
+  moods[today] = { score: selectedMood, note: $('moodNote').value.trim(), ts: Date.now() };
+  save('moods', moods);
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  selectedMood = null;
+  $('moodNote').value = '';
+  renderMoodChart();
+  showToast('心情已記錄 🌈');
+}
+
+const moodColors = ['','#e24b4a','#ef9f27','#88b4c8','#7a9e7e','#c8a96e'];
+
+function renderMoodChart() {
+  const moods = load('moods') || {};
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = d.toISOString().slice(0,10);
+    const wd = ['日','一','二','三','四','五','六'][d.getDay()];
+    days.push({ key: k, label: '週'+wd, data: moods[k] || null });
+  }
+
+  const scores = days.map(d => d.data?.score).filter(Boolean);
+  const avg = scores.length ? (scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1) : null;
+
+  $('avgLabel').textContent = avg ? `平均 ${avg} 分` : '— 尚無資料';
+  $('avgNum').textContent = avg || '—';
+  $('totalNum').textContent = Object.keys(moods).length;
+
+  // 連續天數
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    if (moods[d.toISOString().slice(0,10)]) streak++;
+    else break;
+  }
+  $('streakNum').textContent = streak;
+
+  const chart = $('moodChart');
+  chart.innerHTML = days.map(d => {
+    const s = d.data?.score || 0;
+    const h = s ? Math.round((s/5)*100) : 4;
+    const col = s ? moodColors[s] : '#d3d1c7';
+    const label = s ? s : '';
+    return `<div class="bar-col">
+      <div class="bar-score">${label}</div>
+      <div class="bar" style="height:${h}px; background:${col}; width:100%;"></div>
+      <div class="bar-day">${d.label}</div>
+    </div>`;
+  }).join('');
+}
+renderMoodChart();
+</script>
+</body>
+</html>
